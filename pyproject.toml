@@ -12,14 +12,14 @@ readme = "README.md"
 license = "MPL-2.0"
 requires-python = ">=3.10"
 dependencies = [
+  "cryptography>=43.0.1",   # Security: Fix CVE-2023-50782, CVE-2024-0727, PYSEC-2024-225, GHSA-h4gh-qq45-vh27
   "deprecation>=2.1.0",
   "img2pdf>=0.5",
-  "packaging>=20",
+  "packaging>=24",
   "pdfminer.six>=20220319",
-  "pi-heif",                # Heif image format - maintainers: if this is removed, it will NOT break
   "pikepdf>=10",
   "Pillow>=10.0.1",
-  "pluggy>=1",
+  "pluggy>=1.6",
   "rich>=13",
 ]
 authors = [{ name = "James R. Barlow", email = "james@purplerock.ca" }]
@@ -50,6 +50,7 @@ Changelog = "https://github.com/ocrmypdf/OCRmyPDF/docs/release_notes.md"
 [project.optional-dependencies]
 docs = ["myst-parser>=4.0.1", "sphinx", "sphinx-issues", "sphinx-rtd-theme"]
 extended_test = ["PyMuPDF>=1.19.1"]
+heif = ["pi-heif"]  # HEIF image format support - optional, will gracefully degrade if not installed
 test = [
   "coverage[toml]>=6.2",
   "hypothesis>=6.36.0",
